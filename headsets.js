@@ -2,6 +2,7 @@
 // Ordered best to worst by sharpness (pixels per degree, rounded); ties go to higher resolution.
 const HEADSETS = [
   { id: 'vision-pro', name: 'Apple Vision Pro', w: 3660, h: 3200, fov: 100, hz: 120 },
+  { id: 'crystal-super', name: 'Pimax Crystal Super', w: 3840, h: 3840, fov: 106, hz: 90 },
   { id: 'meta-vr-glasses', name: 'Meta VR Glasses', w: 2412, h: 2288, fov: 70, hz: 120 },
   { id: 'galaxy-xr', name: 'Samsung Galaxy XR', w: 3552, h: 3840, fov: 109, hz: 90 },
   { id: 'pico-4-ultra', name: 'PICO 4 Ultra', w: 2160, h: 2160, fov: 104, hz: 90 },
