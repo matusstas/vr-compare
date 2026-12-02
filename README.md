@@ -35,10 +35,10 @@ Click the screen button in the top right corner. Pick your display and set the d
 - It is an average for the whole lens, so the center is often a bit sharper
 - Eyesight uses the Snellen scale, where normal 20/20 vision equals 60 PPD
 - The test images are a Snellen eye chart, a Siemens star from the ISO 12233 standard and normal text
-- In Motion each frame stays on screen as long as it would in the headset, up to the refresh rate of your screen
+- In Motion each frame stays on screen as long as it would in the headset, up to the refresh rate of your screen. A headset faster than your screen is shown at your screen's rate
 - Field of view is horizontal and is compared with human vision, which is about 200 degrees, and with your screen
 
-The app does not simulate lens blur, glare, gaps between pixels or colors.
+The app does not simulate lens blur, glare, gaps between pixels, colors, or the smearing and ghosting of a display in motion.
 
 ## Headsets
 
@@ -49,17 +49,18 @@ The app does not simulate lens blur, glare, gaps between pixels or colors.
 | Meta VR Glasses ⁵ | 34 | 2412 × 2288 | 70° | 120 Hz | Spring 2027 (expected) |
 | Samsung Galaxy XR | 33 | 3552 × 3840 | 109° | 90 Hz | October 2025 |
 | PICO 4 Ultra | 21 | 2160 × 2160 | 104° | 90 Hz | September 2024 |
-| Valve Steam Frame | 20 | 2160 × 2160 | up to 110° | 120 Hz (144 Hz experimental) | September 2026 |
-| Meta Quest 3 | 19 | 2064 × 2208 | 110° | 120 Hz | October 2023 |
+| Valve Steam Frame | 20 | 2160 × 2160 | up to 110° | 144 Hz (experimental, 120 Hz standard) | September 2026 |
+| Meta Quest 3 | 19 | 2064 × 2208 | 110° | 207 Hz (240 Hz in developer mode) ⁶ | October 2023 |
 | Meta Quest 3S | 19 | 1832 × 1920 | 96° | 120 Hz | October 2024 |
 | PlayStation VR2 | 18 | 2000 × 2040 | ~110° | 120 Hz | February 2023 |
-| Valve Index | 13 | 1440 × 1600 | ~108° | 120 Hz (up to 144 Hz) | June 2019 |
+| Valve Index | 13 | 1440 × 1600 | ~108° | 144 Hz (experimental, 120 Hz standard) | June 2019 |
 
 1. PPD is the horizontal resolution divided by the horizontal field of view, except where noted. The table goes from the sharpest headset to the least sharp.
 2. Companies measure field of view in different ways, so a difference of a few degrees doesn't mean much. Values with ~ are estimates or measurements by others.
 3. Pimax's own figure for its 57 PPD lens, likely measured at the center. Calculated like the others, it would be 36.
 4. Apple doesn't publish the resolution per eye or the field of view, so these are common estimates.
 5. Meta announced these specs before launch and they may still change.
+6. Since Horizon OS 2.7, Quest 3 only. 240 Hz needs display scaling, so the image is less sharp. The app uses 207 Hz.
 
 ## Run it locally
 

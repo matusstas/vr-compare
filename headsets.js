@@ -7,11 +7,12 @@ const HEADSETS = [
   { id: 'meta-vr-glasses', name: 'Meta VR Glasses', w: 2412, h: 2288, fov: 70, hz: 120 },
   { id: 'galaxy-xr', name: 'Samsung Galaxy XR', w: 3552, h: 3840, fov: 109, hz: 90 },
   { id: 'pico-4-ultra', name: 'PICO 4 Ultra', w: 2160, h: 2160, fov: 104, hz: 90 },
-  { id: 'steam-frame', name: 'Valve Steam Frame', w: 2160, h: 2160, fov: 110, hz: 120 },
-  { id: 'quest-3', name: 'Meta Quest 3', w: 2064, h: 2208, fov: 110, hz: 120 },
+  // Hz is the highest rate a user can pick, experimental modes included (see README).
+  { id: 'steam-frame', name: 'Valve Steam Frame', w: 2160, h: 2160, fov: 110, hz: 144 },
+  { id: 'quest-3', name: 'Meta Quest 3', w: 2064, h: 2208, fov: 110, hz: 207 },
   { id: 'quest-3s', name: 'Meta Quest 3S', w: 1832, h: 1920, fov: 96, hz: 120 },
   { id: 'psvr2', name: 'PlayStation VR2', w: 2000, h: 2040, fov: 110, hz: 120 },
-  { id: 'index', name: 'Valve Index', w: 1440, h: 1600, fov: 108, hz: 120 },
+  { id: 'index', name: 'Valve Index', w: 1440, h: 1600, fov: 108, hz: 144 },
 ];
 
 // 20/20 vision resolves 1 arcminute = 60 pixels per degree. Binocular human FOV ≈ 200°.

@@ -360,7 +360,8 @@
       L.bg.height = L.ch;
       drawScene(L.bg.getContext('2d'), L.cw, L.ch, L.p, { panels: false, horizon: 2.4 });
       L.ctx = L.canvas.getContext('2d');
-      L.tag.textContent = h.name;
+      // A headset faster than this screen can only be shown at the screen's rate; say so.
+      L.tag.textContent = h.hz > displayHz ? `${h.name} · shown at ${displayHz} Hz` : h.name;
     }
     if (!raf) raf = requestAnimationFrame(tick);
   }
