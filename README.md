@@ -1,23 +1,64 @@
 # VR Compare
 
-See how sharp, smooth and wide different VR headsets look, simulated on your own screen.
+Want to know how sharp a VR headset really is before you buy it? VR Compare shows it on your own screen.
 
-## Run
+[Try it live](https://matusstas.github.io/vr-compare/)
 
-Open `index.html` in a browser. No build or server needed.
+The GIFs below only show how the app works. What you see depends on your screen, so open the live version to see the real difference.
 
-Use Chrome for the Motion view. Safari limits web animation to 60 Hz by default.
+## Sharpness
+
+![Comparing the sharpness of two headsets](media/sharpness.gif)
+
+Drag the line in the middle to compare two headsets. Every headset pixel is shown at its real size for your screen and how far you sit from it. Small text and the eye chart look as sharp as they would in the headset.
+
+## Motion
+
+![The same panel moving at the refresh rate of each headset](media/motion.gif)
+
+The same panel moves at the refresh rate of each headset. A GIF can't show this, so try it live in Chrome. Safari keeps web animations at 60 Hz.
+
+## Field of View
+
+![How much of your view each headset covers](media/field-of-view.gif)
+
+This shows how much of your view each headset covers. The gray part is what both headsets show and the blue part is the extra view of the wider one.
+
+## Set up your screen
+
+Click the screen button in the top right corner. Pick your display and set the distance between your eyes and the screen. By default the app expects a 16 inch MacBook Pro at 50 cm.
 
 ## How it works
 
-- **Sharpness**: the scene is rendered at the headset's **pixels per degree** (PPD = horizontal pixels ÷ horizontal FOV, the average spec-sheet value; lens centers are often a bit sharper). It is then scaled to your screen's real pixel size at your viewing distance, so one headset pixel covers the same angle it would in the headset.
-- **Eyesight**: Snellen acuity. 20/20 vision resolves 1 arcminute (60 PPD), so a headset's acuity is 20/(1200 ÷ PPD).
-- **Test targets**: a Snellen chart (a 20/20 letter is 5 arcminutes tall), a 36-spoke Siemens star (ISO 12233), and body text.
-- **Motion**: each frame is held for 1 ÷ refresh rate seconds, as on the headset. A headset can't be shown faster than your screen's refresh rate.
-- **Field of View**: a top-down view of horizontal FOV, compared with the human field of view (~200°) and your screen's field of view.
+- Sharpness is measured in pixels per degree, called PPD
+- PPD is the horizontal resolution divided by the horizontal field of view
+- It is an average for the whole lens, so the center is often a bit sharper
+- Eyesight uses the Snellen scale, where normal 20/20 vision equals 60 PPD
+- The test images are a Snellen eye chart, a Siemens star from the ISO 12233 standard and normal text
+- In Motion each frame stays on screen as long as it would in the headset, up to the refresh rate of your screen
+- Field of view is horizontal and is compared with human vision, which is about 200 degrees, and with your screen
 
-Not simulated: lens blur, glare, screen-door gaps and color.
+The app does not simulate lens blur, glare, gaps between pixels or colors.
 
-Set your display and viewing distance with the screen button at the top right. The default is a 16″ MacBook Pro at 50 cm.
+## Headsets
 
-Headset data lives in `headsets.js` (sources: `comparison.md`).
+| Headset | Sharpness (PPD) ⁴ | Resolution per eye | Field of view (horizontal) ³ | Refresh rate | Release date |
+|---|---:|---:|---:|---:|---|
+| Apple Vision Pro | 37 | ~3660 × 3200 ¹ | ~100° ¹ | 100 Hz (M5 model up to 120 Hz) | February 2024 (M5 in October 2025) |
+| Meta VR Glasses | 34 | 2412 × 2288 ² | 70° ² | 120 Hz ² | Spring 2027 (expected) |
+| Samsung Galaxy XR | 33 | 3552 × 3840 | 109° | 90 Hz | October 2025 |
+| PICO 4 Ultra | 21 | 2160 × 2160 | 104° | 90 Hz | September 2024 |
+| Valve Steam Frame | 20 | 2160 × 2160 | up to 110° | 120 Hz (144 Hz experimental) | September 2026 |
+| Meta Quest 3 | 19 | 2064 × 2208 | 110° | 120 Hz | October 2023 |
+| Meta Quest 3S | 19 | 1832 × 1920 | 96° | 120 Hz | October 2024 |
+| PlayStation VR2 | 18 | 2000 × 2040 | ~110° | 120 Hz | February 2023 |
+| Valve Index | 13 | 1440 × 1600 | ~108° | 120 Hz (up to 144 Hz) | June 2019 |
+
+1. Apple doesn't publish the resolution per eye or the field of view, so these are common estimates
+2. Meta announced these specs before launch and they may still change
+3. Companies measure field of view in different ways, so a difference of a few degrees doesn't mean much. Values with ~ are estimates or measurements by others
+4. PPD is the horizontal resolution divided by the horizontal field of view. The table goes from the sharpest headset to the least sharp
+
+## Run it locally
+
+Open `index.html` in your browser. You don't need to build or install anything.

@@ -1,11 +1,11 @@
 
 | Headset | Sharpness (PPD) ⁴ | Resolution per eye | Field of view (horizontal) ³ | Refresh rate | Release date |
 |---|---:|---:|---:|---:|---|
-| Apple Vision Pro | 37 | ~3660 × 3200 ¹ | ~100° ¹ | 100 Hz (M5 model: up to 120 Hz) | February 2024 (M5: October 2025) |
+| Apple Vision Pro | 37 | ~3660 × 3200 ¹ | ~100° ¹ | 100 Hz (M5 model up to 120 Hz) | February 2024 (M5 in October 2025) |
 | Meta VR Glasses | 34 | 2412 × 2288 ² | 70° ² | 120 Hz ² | Spring 2027 (expected) |
 | Samsung Galaxy XR | 33 | 3552 × 3840 | 109° | 90 Hz | October 2025 |
 | PICO 4 Ultra | 21 | 2160 × 2160 | 104° | 90 Hz | September 2024 |
-| Valve Steam Frame | 20 | 2160 × 2160 | up to 110° | 144 Hz (experimental; 120 Hz standard) | September 2026 |
+| Valve Steam Frame | 20 | 2160 × 2160 | up to 110° | 120 Hz (144 Hz experimental) | September 2026 |
 | Meta Quest 3 | 19 | 2064 × 2208 | 110° | 120 Hz | October 2023 |
 | Meta Quest 3S | 19 | 1832 × 1920 | 96° | 120 Hz | October 2024 |
 | PlayStation VR2 | 18 | 2000 × 2040 | ~110° | 120 Hz | February 2023 |
