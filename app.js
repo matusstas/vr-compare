@@ -24,9 +24,16 @@
     const guesses = DISPLAYS.filter((d) => d.detect !== false);
     const exact = guesses.find((d) => d.w === w && d.h === h);
     if (exact) return exact.id;
+    // macOS scaling: the screen reports its "looks like" size, not the panel's.
+    const scaled = guesses.find((d) => (d.scaled || []).some(([sw, sh]) => sw === screen.width && sh === screen.height));
+    if (scaled) return scaled.id;
+    // Otherwise the closest aspect ratio among screens of the same density class.
     const ar = screen.width / screen.height;
     const retina = dpr >= 2;
-    const close = guesses.find((d) => Math.abs(d.w / d.h - ar) < 0.01 && (d.w / d.diag > 150) === retina);
+    const diff = (d) => Math.abs(d.w / d.h - ar);
+    const close = guesses
+      .filter((d) => diff(d) < 0.01 && (d.w / d.diag > 150) === retina)
+      .sort((x, y) => diff(x) - diff(y))[0];
     return close ? close.id : 'mbp16';
   }
 

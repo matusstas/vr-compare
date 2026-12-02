@@ -18,11 +18,12 @@ const REFERENCE = { id: 'eye', name: '20/20 Vision', ppd: 60, fov: 200, hz: 0 };
 // Native panel resolution and diagonal (inches), used to work out real pixel size.
 // Ordered smallest to biggest within each picker group; ties go to lower resolution.
 // detect: false means another entry has the same resolution and is the better guess when detecting the screen.
+// scaled: macOS "looks like" sizes (CSS px) besides half the native resolution, so a scaled MacBook is still recognised.
 const DISPLAYS = [
-  { id: 'mba13', name: 'MacBook Air 13″', w: 2560, h: 1664, diag: 13.6 },
-  { id: 'mbp14', name: 'MacBook Pro 14″', w: 3024, h: 1964, diag: 14.2 },
-  { id: 'mba15', name: 'MacBook Air 15″', w: 2880, h: 1864, diag: 15.3 },
-  { id: 'mbp16', name: 'MacBook Pro 16″', w: 3456, h: 2234, diag: 16.2 },
+  { id: 'mba13', name: 'MacBook Air 13″', w: 2560, h: 1664, diag: 13.6, scaled: [[1024, 666], [1470, 956], [1710, 1112]] },
+  { id: 'mbp14', name: 'MacBook Pro 14″', w: 3024, h: 1964, diag: 14.2, scaled: [[1024, 665], [1147, 745], [1312, 852], [1800, 1169]] },
+  { id: 'mba15', name: 'MacBook Air 15″', w: 2880, h: 1864, diag: 15.3, scaled: [[1280, 828], [1710, 1107]] },
+  { id: 'mbp16', name: 'MacBook Pro 16″', w: 3456, h: 2234, diag: 16.2, scaled: [[1312, 848], [1496, 967], [2056, 1329]] },
   { id: 'imac24', name: 'iMac 24″', w: 4480, h: 2520, diag: 23.5 },
   { id: 'studio', name: 'Studio Display 27″', w: 5120, h: 2880, diag: 27 },
   { id: 'xdr', name: 'Pro Display XDR 32″', w: 6016, h: 3384, diag: 32 },
