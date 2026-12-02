@@ -54,10 +54,10 @@ The app does not simulate lens blur, glare, gaps between pixels or colors.
 | PlayStation VR2 | 18 | 2000 × 2040 | ~110° | 120 Hz | February 2023 |
 | Valve Index | 13 | 1440 × 1600 | ~108° | 120 Hz (up to 144 Hz) | June 2019 |
 
-1. PPD is the horizontal resolution divided by the horizontal field of view. The table goes from the sharpest headset to the least sharp
-2. Companies measure field of view in different ways, so a difference of a few degrees doesn't mean much. Values with ~ are estimates or measurements by others
-3. Apple doesn't publish the resolution per eye or the field of view, so these are common estimates
-4. Meta announced these specs before launch and they may still change
+1. PPD is the horizontal resolution divided by the horizontal field of view. The table goes from the sharpest headset to the least sharp.
+2. Companies measure field of view in different ways, so a difference of a few degrees doesn't mean much. Values with ~ are estimates or measurements by others.
+3. Apple doesn't publish the resolution per eye or the field of view, so these are common estimates.
+4. Meta announced these specs before launch and they may still change.
 
 ## Run it locally
 
