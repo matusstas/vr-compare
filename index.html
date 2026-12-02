@@ -11,7 +11,7 @@
     // so nothing flashes or fades in on reload.
     (function () {
       var m = location.hash.slice(1);
-      if (!/^(sharpness|motion|fov)$/.test(m)) {
+      if (!/^(sharpness|motion|fast|fov)$/.test(m)) {
         try { m = JSON.parse(localStorage.getItem('vvc.mode')) || 'sharpness'; } catch (e) { m = 'sharpness'; }
       }
       document.documentElement.className = (m === 'fov' ? '' : 'light ') + 'preload';
@@ -37,6 +37,11 @@
       <div class="lane"><canvas id="lane-b"></canvas><span class="tag tag-b" id="lane-tag-b"></span></div>
     </section>
 
+    <section id="view-fast" class="view" aria-label="Fast motion comparison" hidden>
+      <div class="lane"><canvas id="fast-a"></canvas><span class="tag tag-a" id="fast-tag-a"></span></div>
+      <div class="lane"><canvas id="fast-b"></canvas><span class="tag tag-b" id="fast-tag-b"></span></div>
+    </section>
+
     <section id="view-fov" class="view" aria-label="Field of view comparison" hidden>
       <svg id="fov" viewBox="-125 -114 250 148" preserveAspectRatio="xMidYMid meet" role="img"></svg>
     </section>
@@ -47,6 +52,7 @@
       <span class="thumb" aria-hidden="true"></span>
       <label><input type="radio" name="mode" value="sharpness"><span>Sharpness</span></label>
       <label><input type="radio" name="mode" value="motion"><span>Motion</span></label>
+      <label><input type="radio" name="mode" value="fast"><span>Fast Motion</span></label>
       <label><input type="radio" name="mode" value="fov"><span>Field of View</span></label>
     </div>
 

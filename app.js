@@ -37,11 +37,12 @@
     return close ? close.id : 'mbp16';
   }
 
+  const MODES = ['sharpness', 'motion', 'fast', 'fov'];
   const saved = (k, ok, fallback) => { const v = store.get(k); return ok(v) ? v : fallback; };
   const state = {
     a: saved('a', find, 'vision-pro'),
     b: saved('b', find, 'index'),
-    mode: saved('mode', (v) => ['sharpness', 'motion', 'fov'].includes(v), 'sharpness'),
+    mode: saved('mode', (v) => MODES.includes(v), 'sharpness'),
     display: saved('display', (v) => DISPLAYS.some((d) => d.id === v), null) || detectDisplay(),
     distance: saved('distance', (v) => v >= 30 && v <= 100, 50),
     split: 0.5,
@@ -280,7 +281,7 @@
 
   // ---------- Sharpness ----------
   const $ = (s) => document.querySelector(s);
-  const views = { sharpness: $('#view-sharpness'), motion: $('#view-motion'), fov: $('#view-fov') };
+  const views = { sharpness: $('#view-sharpness'), motion: $('#view-motion'), fast: $('#view-fast'), fov: $('#view-fov') };
   const canvases = { a: $('#canvas-a'), b: $('#canvas-b') };
   const divider = $('#divider');
 
@@ -348,17 +349,22 @@
   };
   let raf = 0;
 
+  // Sizes a lane canvas for a headset and draws the scene behind the moving panel into L.bg.
+  function setupLane(L, h) {
+    const width = L.canvas.parentElement.clientWidth, height = L.canvas.parentElement.clientHeight;
+    L.p = ppd(h);
+    [L.cw, L.ch] = sizeCanvas(L.canvas, width, height, L.p);
+    L.bg.width = L.cw;
+    L.bg.height = L.ch;
+    drawScene(L.bg.getContext('2d'), L.cw, L.ch, L.p, { panels: false, horizon: 2.4 });
+  }
+
   function setupMotion() {
     for (const side of ['a', 'b']) {
       const L = lanes[side];
       const h = find(state[side]);
-      const width = L.canvas.parentElement.clientWidth, height = L.canvas.parentElement.clientHeight;
-      L.p = ppd(h);
+      setupLane(L, h);
       L.hz = h.hz ? Math.min(h.hz, displayHz) : 0;
-      [L.cw, L.ch] = sizeCanvas(L.canvas, width, height, L.p);
-      L.bg.width = L.cw;
-      L.bg.height = L.ch;
-      drawScene(L.bg.getContext('2d'), L.cw, L.ch, L.p, { panels: false, horizon: 2.4 });
       L.ctx = L.canvas.getContext('2d');
       // A headset faster than this screen can only be shown at the screen's rate; say so.
       L.tag.textContent = h.hz > displayHz ? `${h.name} · shown at ${displayHz} Hz` : h.name;
@@ -378,12 +384,18 @@
     const { ctx, cw, ch, p } = L;
     // Hold each frame for 1/Hz seconds, like the headset does.
     const tq = L.hz ? Math.floor(t * L.hz) / L.hz : t;
-    const W = cw / p, ow = 4.4, oh = 2.6;
-    const x = -W / 2 - ow + ((tq * SPEED) % (W + ow));
-    const X = (d) => cw / 2 + d * p, Y = (d) => ch / 2 + d * p, S = (d) => d * p;
-
+    const W = cw / p;
+    const x = -W / 2 - MOVER.w + ((tq * SPEED) % (W + MOVER.w));
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(L.bg, 0, 0);
+    drawMover(ctx, cw, ch, p, x);
+  }
+
+  // The moving "Hello" panel, its left edge x degrees from the center.
+  const MOVER = { w: 4.4, h: 2.6 };
+  function drawMover(ctx, cw, ch, p, x) {
+    const ow = MOVER.w, oh = MOVER.h;
+    const X = (d) => cw / 2 + d * p, Y = (d) => ch / 2 + d * p, S = (d) => d * p;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
     ctx.beginPath();
     ctx.roundRect(X(x), Y(-oh / 2), S(ow), S(oh), S(0.45));
@@ -411,6 +423,64 @@
       };
       requestAnimationFrame(f);
     });
+  }
+
+  // ---------- Fast motion ----------
+  // Something moves past fast while the eyes stay still. A headset lights each frame only briefly,
+  // so the eye sees separate copies, speed / Hz apart, instead of one smooth blur. The eye blends
+  // what it saw over the last few tens of milliseconds, the newest most strongly.
+  // Drawn as a still picture of that blend, so it looks the same on any screen.
+  const FAST = 150; // degrees per second: a quick head turn or a hand swiping past
+  const GLOW = 0.012; // seconds over which an older flash fades from view
+  const fastLanes = {
+    a: { canvas: $('#fast-a'), tag: $('#fast-tag-a'), bg: document.createElement('canvas') },
+    b: { canvas: $('#fast-b'), tag: $('#fast-tag-b'), bg: document.createElement('canvas') },
+  };
+  const fastFrame = document.createElement('canvas');
+
+  function renderFast() {
+    for (const side of ['a', 'b']) {
+      const L = fastLanes[side];
+      const h = find(state[side]);
+      setupLane(L, h);
+      const { cw, ch, p } = L;
+      fastFrame.width = cw;
+      fastFrame.height = ch;
+      const f = fastFrame.getContext('2d', { willReadFrequently: true });
+      const ctx = L.canvas.getContext('2d');
+      // Real world (20/20 Vision): light all the time, so about one sample per pixel of travel gives a smooth blur.
+      const span = 3 * GLOW;
+      let dt = h.hz ? 1 / h.hz : 1 / (FAST * p);
+      let n = Math.ceil(span / dt);
+      if (n > 240) { n = 240; dt = span / n; } // keeps the real-world blur quick to draw
+      // Newest copy just right of center, so the trail behind it stays in view.
+      const x0 = -MOVER.w / 2 + FAST * GLOW;
+      // Only the area the copies cover changes; average it in floats (canvas alpha is 8-bit and bands).
+      const bx = Math.max(0, Math.floor(cw / 2 + (x0 - FAST * (n - 1) * dt) * p) - 2);
+      const by = Math.max(0, Math.floor(ch / 2 - (MOVER.h / 2) * p) - 2);
+      const bw = Math.min(cw, Math.ceil(cw / 2 + (x0 + MOVER.w) * p) + 2) - bx;
+      const bh = Math.min(ch, Math.ceil(ch / 2 + (MOVER.h / 2) * p) + 2) - by;
+      ctx.drawImage(L.bg, 0, 0);
+      if (bw > 0 && bh > 0) {
+        const acc = new Float32Array(bw * bh * 4);
+        let sum = 0;
+        for (let k = 0; k < n; k++) {
+          const w = Math.exp((-k * dt) / GLOW);
+          sum += w;
+          f.setTransform(1, 0, 0, 1, 0, 0);
+          f.drawImage(L.bg, 0, 0);
+          drawMover(f, cw, ch, p, x0 - FAST * k * dt);
+          const px = f.getImageData(bx, by, bw, bh).data;
+          for (let i = 0; i < px.length; i++) acc[i] += w * px[i];
+        }
+        const out = ctx.createImageData(bw, bh);
+        for (let i = 0; i < acc.length; i++) out.data[i] = acc[i] / sum;
+        ctx.putImageData(out, bx, by);
+      }
+      L.tag.textContent = h.hz
+        ? `${h.name} · ${h.hz} Hz · copies ${(FAST / h.hz).toFixed(1)}° apart`
+        : `${h.name} · real world, smooth blur`;
+    }
   }
 
   // ---------- Field of view ----------
@@ -464,7 +534,7 @@
   }
 
   // ---------- Cards ----------
-  const EMPHASIS = { sharpness: ['ppd', 'acuity'], motion: ['hz'], fov: ['fov'] };
+  const EMPHASIS = { sharpness: ['ppd', 'acuity'], motion: ['hz'], fast: ['hz'], fov: ['fov'] };
   const STATS = [['ppd', 'Sharpness'], ['acuity', 'Eyesight'], ['fov', 'Field of View'], ['hz', 'Refresh Rate']];
   // Built once and updated in place, so dimming and color changes can transition.
   for (const side of ['a', 'b']) {
@@ -538,6 +608,7 @@
     $('#name-display').textContent = DISPLAYS.find((d) => d.id === state.display).name;
     if (state.mode === 'motion') setupMotion(); else stopMotion();
     if (state.mode === 'sharpness') renderSharpness();
+    if (state.mode === 'fast') renderFast();
     if (state.mode === 'fov') renderFov(entering);
   }
 
@@ -750,7 +821,7 @@
 
   // ---------- Start ----------
   const hashMode = location.hash.slice(1);
-  if (['sharpness', 'motion', 'fov'].includes(hashMode)) {
+  if (MODES.includes(hashMode)) {
     state.mode = hashMode;
     seg.querySelector(`input[value="${hashMode}"]`).checked = true;
   }
