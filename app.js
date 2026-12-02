@@ -355,6 +355,12 @@
   };
   let raf = 0;
 
+  // Lane label: the name, then any detail in gray.
+  function setTag(tag, name, detail) {
+    tag.textContent = name;
+    if (detail) tag.insertAdjacentHTML('beforeend', `<span class="muted">${detail}</span>`);
+  }
+
   // Sizes a lane canvas for a headset and draws the scene behind the moving panel into L.bg.
   function setupLane(L, h) {
     const width = L.canvas.parentElement.clientWidth, height = L.canvas.parentElement.clientHeight;
@@ -373,7 +379,7 @@
       L.hz = h.hz ? Math.min(h.hz, displayHz) : 0;
       L.ctx = L.canvas.getContext('2d');
       // A headset faster than this screen can only be shown at the screen's rate; say so.
-      L.tag.textContent = h.hz > displayHz ? `${h.name} · shown at ${displayHz} Hz` : h.name;
+      setTag(L.tag, h.name, h.hz > displayHz ? `Shown at ${displayHz} Hz` : '');
     }
     if (!raf) raf = requestAnimationFrame(tick);
   }
@@ -483,9 +489,7 @@
         for (let i = 0; i < acc.length; i++) out.data[i] = acc[i] / sum;
         ctx.putImageData(out, bx, by);
       }
-      L.tag.textContent = h.hz
-        ? `${h.name} · ${h.hz} Hz · copies ${(FAST / h.hz).toFixed(1)}° apart`
-        : `${h.name} · real world, smooth blur`;
+      setTag(L.tag, h.name, h.hz ? `${h.hz} Hz, copies ${(FAST / h.hz).toFixed(1)}° apart` : 'Real world, smooth blur');
     }
   }
 
@@ -540,8 +544,8 @@
   }
 
   // ---------- Cards ----------
-  const EMPHASIS = { sharpness: ['ppd', 'acuity'], motion: ['hz'], fast: ['hz'], fov: ['fov'] };
-  const STATS = [['ppd', 'Sharpness'], ['acuity', 'Eyesight'], ['fov', 'Field of View'], ['hz', 'Refresh Rate']];
+  const EMPHASIS = { sharpness: ['center', 'avg', 'acuity'], motion: ['hz'], fast: ['hz'], fov: ['fov'] };
+  const STATS = [['center', 'Center'], ['avg', 'Average'], ['acuity', 'Eyesight'], ['fov', 'Field of View'], ['hz', 'Refresh Rate']];
   // Built once and updated in place, so dimming and color changes can transition.
   for (const side of ['a', 'b']) {
     $(`#stats-${side}`).innerHTML = STATS.map(([k, dt]) => `<div data-k="${k}"><dt>${dt}</dt><dd></dd></div>`).join('');
@@ -562,10 +566,11 @@
       const other = find(state[side === 'a' ? 'b' : 'a']);
       $(`#name-${side}`).textContent = h.name;
       $(`#sub-${side}`).textContent = h.w ? `${h.w} × ${h.h} per eye` : 'Human eye reference';
-      // Sharpness: center and average where both are known; ~ marks an estimate.
-      const avg = h.w ? (estimated(h) ? '~' : '') + Math.round(avgPpd(h)) : '';
+      // Sharpness: the maker's center figure and the average; ~ marks an estimate, — not published.
+      const PPD = '<small> PPD</small>';
       const values = {
-        ppd: `${h.center || h.ppd ? Math.round(ppd(h)) : avg}<small> PPD</small>`,
+        center: h.center || h.ppd ? Math.round(h.center || h.ppd) + PPD : '—',
+        avg: h.w ? (estimated(h) ? '~' : '') + Math.round(avgPpd(h)) + PPD : '—',
         acuity: acuity(h),
         fov: `${h.fov}°`,
         hz: h.hz ? `${h.hz}<small> Hz</small>` : '—',
@@ -573,11 +578,7 @@
       for (const div of $(`#stats-${side}`).children) {
         const k = div.dataset.k;
         div.querySelector('dd').innerHTML = values[k];
-        if (k === 'ppd') {
-          const dt = div.querySelector('dt');
-          dt.textContent = !h.w ? 'Sharpness' : h.center ? `Center · ${avg} avg` : 'Average';
-          dt.title = h.w && !h.center ? 'The maker doesn’t publish a figure for the center of the lens' : '';
-        }
+        if (k === 'center') div.title = h.w && !h.center ? 'The maker doesn’t publish a figure for the center of the lens' : '';
         div.classList.toggle('dim', !EMPHASIS[state.mode].includes(k));
         // In Field of View, the FOV value matches its part of the diagram: blue if this headset sees more.
         const fov = state.mode === 'fov' && k === 'fov';

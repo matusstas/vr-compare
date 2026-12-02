@@ -145,6 +145,7 @@ canvas {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   pointer-events: none;
 }
+.tag .muted { font-weight: 500; color: var(--secondary); }
 #divider .tag { top: 74%; transform: translateY(-50%); }
 #tag-a { right: 30px; }
 #tag-b { left: 30px; }
@@ -401,7 +402,7 @@ input[type="range"]::-moz-range-thumb {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(5, auto);
   justify-content: space-between;
   gap: 8px;
   margin: 14px 0 0;
