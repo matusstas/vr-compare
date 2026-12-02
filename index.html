@@ -4,7 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>VR Compare</title>
+  <title>VR Headset Sharpness Comparison (PPD) | VR Compare</title>
+  <meta name="description" content="Compare VR headset sharpness on your own screen. See the real pixels per degree of Apple Vision Pro, Meta Quest 3, Galaxy XR, Pimax and more, side by side.">
+  <link rel="canonical" href="https://matusstas.github.io/vr-compare/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VR Compare">
+  <meta property="og:title" content="VR Headset Sharpness Comparison | VR Compare">
+  <meta property="og:description" content="See how sharp VR headsets really are, on your own screen. Compare sharpness, motion and field of view side by side.">
+  <meta property="og:url" content="https://matusstas.github.io/vr-compare/">
+  <meta property="og:image" content="https://matusstas.github.io/vr-compare/media/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Apple Vision Pro and Valve Index sharpness compared side by side on an eye chart and text">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "VR Compare",
+    "url": "https://matusstas.github.io/vr-compare/",
+    "description": "Compare VR headsets on your own screen: sharpness in pixels per degree, motion and field of view.",
+    "image": "https://matusstas.github.io/vr-compare/media/social.png",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Matúš Staš", "url": "https://github.com/matusstas" }
+  }
+  </script>
+
   <link rel="stylesheet" href="style.css">
   <script>
     // Pick the glass theme before the first paint, and hold all transitions until the app is ready,
@@ -20,6 +52,32 @@
   </script>
 </head>
 <body>
+  <!-- A plain summary of the app for screen readers and search engines. It is hidden on screen. -->
+  <div class="sr-only">
+    <h1>VR headset sharpness comparison</h1>
+    <p>See how sharp a VR headset really is before you buy it. VR Compare shows each headset's pixels at their real size for your screen and viewing distance, so text and an eye chart look as sharp as they would in the headset.</p>
+    <h2>Sharpness</h2>
+    <p>Compare two headsets side by side by their pixels per degree (PPD): the center PPD where the maker publishes it, otherwise the average PPD. Normal 20/20 vision equals 60 PPD.</p>
+    <h2>Motion</h2>
+    <p>See how fast movement looks at each headset's refresh rate, compared with the smooth motion blur of real life.</p>
+    <h2>Field of view</h2>
+    <p>Compare how much of your view each headset covers, next to human vision and your own screen.</p>
+    <h2>Headsets</h2>
+    <ul>
+      <li>Pimax Crystal Super</li>
+      <li>Apple Vision Pro</li>
+      <li>Samsung Galaxy XR</li>
+      <li>Meta VR Glasses</li>
+      <li>Meta Quest 3</li>
+      <li>PICO 4 Ultra</li>
+      <li>Valve Steam Frame</li>
+      <li>PlayStation VR2</li>
+      <li>Meta Quest 3S</li>
+      <li>Valve Index</li>
+    </ul>
+    <p><a href="https://github.com/matusstas/vr-compare" tabindex="-1">Source code and headset specs on GitHub</a></p>
+  </div>
+
   <main id="stage">
     <section id="view-sharpness" class="view" aria-label="Sharpness comparison" hidden>
       <canvas id="canvas-a"></canvas>
