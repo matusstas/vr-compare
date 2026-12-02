@@ -1,6 +1,6 @@
 # VR Compare
 
-Want to know how sharp a VR headset really is before you buy it? VR Compare shows it on your own screen.
+Want to know how sharp a VR headset really is before you buy it?
 
 [Try it live](https://matusstas.github.io/vr-compare/)
 
