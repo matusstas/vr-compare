@@ -2,7 +2,7 @@
 
 Want to know how sharp a VR headset really is before you buy it?
 
-VR Compare is a free VR headset comparison you run in your browser. It compares headsets side by side on your own screen: sharpness in pixels per degree (PPD), motion at each refresh rate, and field of view. It includes the Apple Vision Pro, Meta Quest 3, Meta Quest 3S, Samsung Galaxy XR, Pimax Crystal Super, Valve Steam Frame, Valve Index, PlayStation VR2 and PICO 4 Ultra.
+VR Compare is a free VR headset comparison you run in your browser. It compares headsets side by side on your own screen: sharpness in pixels per degree (PPD), motion at each refresh rate, and field of view. It includes the Apple Vision Pro, Meta Quest 3, Meta Quest 3S, Samsung Galaxy XR, Pimax Crystal Super, Valve Steam Frame, Valve Index, PlayStation VR2, PICO 4 Ultra and the upcoming Meta VR Glasses.
 
 [Try it live](https://matusstas.github.io/vr-compare/)
 
