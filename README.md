@@ -63,6 +63,14 @@ The app does not simulate lens blur, glare, gaps between pixels or colors.
 
 Open `index.html` in your browser. You don't need to build or install anything.
 
+## Contributing
+
+Found a wrong spec or a missing headset? Open an issue or send a pull request.
+
+- Headset specs are in `headsets.js` and the table above
+- Please add a link to the source for any new numbers
+- Keep changes small and test them in Chrome and Safari
+
 ## License
 
 MIT

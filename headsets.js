@@ -1,4 +1,4 @@
-// Specs from comparison.md. Resolution is per eye; FOV is horizontal.
+// Headset specs, also shown in the README table. Resolution is per eye; FOV is horizontal.
 // Ordered best to worst by sharpness (pixels per degree, rounded); ties go to higher resolution.
 const HEADSETS = [
   { id: 'vision-pro', name: 'Apple Vision Pro', w: 3660, h: 3200, fov: 100, hz: 120 },
