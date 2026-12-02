@@ -2,7 +2,7 @@
 
 Want to know how sharp a VR headset really is before you buy it?
 
-VR Compare is a free VR headset comparison you run in your browser. It compares headsets side by side on your own screen: sharpness in pixels per degree (PPD), motion at each refresh rate, and field of view. It includes the Apple Vision Pro, Meta Quest 3, Meta Quest 3S, Samsung Galaxy XR, Pimax Crystal Super, Valve Steam Frame, Valve Index, PlayStation VR2 and PICO 4 Ultra. It also has the upcoming Meta VR Glasses and 2 older headsets from 2016, the original HTC Vive and Oculus Rift CV1, so you can compare old with new.
+VR Compare is a free VR headset comparison you run in your browser. It compares headsets side by side on your own screen: sharpness in pixels per degree (PPD), motion at each refresh rate, and field of view. It includes the Apple Vision Pro, Meta Quest 3, Meta Quest 3S, Samsung Galaxy XR, Pimax Crystal Super, Bigscreen Beyond 2, Valve Steam Frame, Valve Index, PlayStation VR2 and PICO 4 Ultra. It also has the upcoming Meta VR Glasses and 2 older headsets from 2016, the original HTC Vive and Oculus Rift CV1, so you can compare old with new.
 
 [Try it live](https://matusstas.github.io/vr-compare/)
 
@@ -51,6 +51,7 @@ The app does not simulate lens blur, glare, gaps between pixels, colors, or the 
 | Apple Vision Pro | — | ~40 | ~3660 × 3200 ⁶ | ~100° ⁶ | ~85° | 100 Hz (M5 model up to 120 Hz) | February 2024 (M5 in October 2025) |
 | Samsung Galaxy XR | — | ~37 | 3552 × 3840 | 109° | ~85° | 90 Hz | October 2025 |
 | Meta VR Glasses ⁷ | 37 | ~34 | 2412 × 2288 | 70° | ~70° | 120 Hz | Spring 2027 (expected) |
+| Bigscreen Beyond 2 | — | ~27 | 2560 × 2560 | 108° | ~85° | 90 Hz ¹⁰ | April 2025 |
 | Meta Quest 3 | 25 | 22 | 2064 × 2208 | 110° | 80° | 207 Hz (240 Hz in developer mode) ⁸ | October 2023 |
 | PICO 4 Ultra | — | ~23 | 2160 × 2160 | 104° | ~85° | 90 Hz | September 2024 |
 | Valve Steam Frame | — | ~22 | 2160 × 2160 | up to 110° | ~85° | 144 Hz (experimental, 120 Hz standard) | September 2026 |
@@ -69,6 +70,7 @@ The app does not simulate lens blur, glare, gaps between pixels, colors, or the 
 7. Meta announced these specs before launch and they may still change.
 8. Since Horizon OS 2.7, Quest 3 only. 240 Hz needs display scaling, so the image is less sharp. The app uses 207 Hz.
 9. Legacy headsets, for comparing an old headset with new ones. Their PenTile OLED panels have a strong screen door effect, which the app doesn't show, so in the headset they look even softer than here. The Rift field of view is [more than 90°](https://en.wikipedia.org/wiki/Oculus_Rift) by Oculus; the Vive's is HTC's own figure.
+10. At 90 Hz the Beyond 2 renders at 1920 × 1920 and upscales to the panel, so it is a little softer. The sharpness in the app is for 75 Hz, which uses the full resolution. The Beyond 2e has the same displays and lenses, plus eye tracking.
 
 ## Run it locally
 

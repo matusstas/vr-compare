@@ -9,6 +9,8 @@ const HEADSETS = [
   { id: 'vision-pro', name: 'Apple Vision Pro', w: 3660, h: 3200, fov: 100, hz: 120 },
   { id: 'galaxy-xr', name: 'Samsung Galaxy XR', w: 3552, h: 3840, fov: 109, hz: 90 },
   { id: 'meta-vr-glasses', name: 'Meta VR Glasses', w: 2412, h: 2288, fov: 70, hz: 120, center: 37 },
+  // 90 Hz renders at 1920 × 1920 and upscales; full resolution needs 75 Hz (see README).
+  { id: 'beyond-2', name: 'Bigscreen Beyond 2', w: 2560, h: 2560, fov: 108, hz: 90 },
   { id: 'quest-3', name: 'Meta Quest 3', w: 2064, h: 2208, fov: 110, hz: 207, overlap: 80, center: 25 },
   { id: 'pico-4-ultra', name: 'PICO 4 Ultra', w: 2160, h: 2160, fov: 104, hz: 90 },
   { id: 'steam-frame', name: 'Valve Steam Frame', w: 2160, h: 2160, fov: 110, hz: 144 },
