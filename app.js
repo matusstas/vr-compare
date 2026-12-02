@@ -7,8 +7,14 @@
   const ALL = [...HEADSETS, REFERENCE];
   const find = (id) => ALL.find((h) => h.id === id);
 
-  // Pixels per degree: horizontal pixels spread over horizontal FOV (standard spec-sheet average).
-  const ppd = (h) => h.ppd || h.w / h.fov;
+  // Average pixels per degree: the pixels of one eye spread over the FOV of one eye. The quoted FOV is
+  // for both eyes, so one eye sees (FOV + overlap) / 2. Overlap is 85° where not measured (Quest 3 80°,
+  // Quest 3S 90°, Index 86°); it can't be more than the FOV.
+  const OVERLAP = 85;
+  const estimated = (h) => h.overlap === undefined;
+  const avgPpd = (h) => h.w / ((h.fov + Math.min(h.overlap ?? OVERLAP, h.fov)) / 2);
+  // What the scene is drawn at: the center of the lens, where the text is, if the maker publishes it.
+  const ppd = (h) => h.ppd || h.center || avgPpd(h);
   // Snellen acuity: 20/20 resolves 1 arcmin (60 PPD); one pixel = 1/PPD degrees.
   const acuity = (h) => '20/' + Math.round(1200 / ppd(h));
 
@@ -556,8 +562,10 @@
       const other = find(state[side === 'a' ? 'b' : 'a']);
       $(`#name-${side}`).textContent = h.name;
       $(`#sub-${side}`).textContent = h.w ? `${h.w} × ${h.h} per eye` : 'Human eye reference';
+      // Sharpness: center and average where both are known; ~ marks an estimate.
+      const avg = h.w ? (estimated(h) ? '~' : '') + Math.round(avgPpd(h)) : '';
       const values = {
-        ppd: `${Math.round(ppd(h))}<small> PPD</small>`,
+        ppd: `${h.center || h.ppd ? Math.round(ppd(h)) : avg}<small> PPD</small>`,
         acuity: acuity(h),
         fov: `${h.fov}°`,
         hz: h.hz ? `${h.hz}<small> Hz</small>` : '—',
@@ -565,6 +573,11 @@
       for (const div of $(`#stats-${side}`).children) {
         const k = div.dataset.k;
         div.querySelector('dd').innerHTML = values[k];
+        if (k === 'ppd') {
+          const dt = div.querySelector('dt');
+          dt.textContent = !h.w ? 'Sharpness' : h.center ? `Center · ${avg} avg` : 'Average';
+          dt.title = h.w && !h.center ? 'The maker doesn’t publish a figure for the center of the lens' : '';
+        }
         div.classList.toggle('dim', !EMPHASIS[state.mode].includes(k));
         // In Field of View, the FOV value matches its part of the diagram: blue if this headset sees more.
         const fov = state.mode === 'fov' && k === 'fov';
