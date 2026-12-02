@@ -1,4 +1,4 @@
-:root, body.light {
+:root, html.light {
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   --label: rgba(0, 0, 0, 0.88);
   --secondary: rgba(60, 60, 67, 0.62);
@@ -61,7 +61,9 @@ button, select, input { font: inherit; color: inherit; }
     inset 0 1px 0 var(--glass-hi),
     0 10px 30px rgba(0, 0, 0, 0.12),
     0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease);
+  /* Only the material fades. Text color never transitions: an interrupted color fade could leave
+     text stuck in the other theme (white on the light card, black on the dark one). */
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 
 /* Stage */
@@ -204,7 +206,6 @@ canvas {
   font-size: 13px;
   font-weight: 500;
   border-radius: 999px;
-  transition: color 0.2s;
 }
 .segmented input:checked + span { font-weight: 600; }
 /* Reserve the bold width so labels don't shift when the selection changes. */
@@ -409,7 +410,7 @@ input[type="range"]::-moz-range-thumb {
 .stats > div.dim { opacity: 0.38; }
 .fov-shared dd { color: var(--gray); }
 .fov-extra dd { color: var(--accent); }
-.stats dd { order: -1; margin: 0; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; transition: color 0.3s var(--ease); }
+.stats dd { order: -1; margin: 0; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 #name-a, #name-b { display: inline-block; }
 .stats dd small { font-size: 12px; font-weight: 500; color: var(--secondary); }
 .stats dt { margin-top: 1px; font-size: 11px; color: var(--secondary); }
@@ -428,3 +429,8 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .segmented.ready .thumb, .popover, .menu, .knob, .glass, .stats > div, .stats dd { transition: none; animation: none; }
 }
+
+/* While the page loads, nothing transitions (see the inline script in index.html). */
+.preload *,
+.preload *::before,
+.preload *::after { transition: none !important; }

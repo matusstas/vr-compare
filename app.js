@@ -285,7 +285,8 @@
   }
 
   function renderSharpness() {
-    const { width, height } = views.sharpness.getBoundingClientRect();
+    // Layout size, not getBoundingClientRect: that includes the view's fade-in zoom and would draw the scene too small.
+    const width = views.sharpness.clientWidth, height = views.sharpness.clientHeight;
     for (const side of ['a', 'b']) {
       const p = ppd(find(state[side]));
       const [cw, ch] = sizeCanvas(canvases[side], width, height, p);
@@ -343,7 +344,7 @@
     for (const side of ['a', 'b']) {
       const L = lanes[side];
       const h = find(state[side]);
-      const { width, height } = L.canvas.parentElement.getBoundingClientRect();
+      const width = L.canvas.parentElement.clientWidth, height = L.canvas.parentElement.clientHeight;
       L.p = ppd(h);
       L.hz = h.hz ? Math.min(h.hz, displayHz) : 0;
       [L.cw, L.ch] = sizeCanvas(L.canvas, width, height, L.p);
@@ -351,8 +352,7 @@
       L.bg.height = L.ch;
       drawScene(L.bg.getContext('2d'), L.cw, L.ch, L.p, { panels: false, horizon: 2.4 });
       L.ctx = L.canvas.getContext('2d');
-      const capped = h.hz > displayHz ? ` (your screen: ${displayHz} Hz)` : '';
-      L.tag.textContent = h.hz ? `${h.name} · ${h.hz} Hz${capped}` : h.name;
+      L.tag.textContent = h.name;
     }
     if (!raf) raf = requestAnimationFrame(tick);
   }
@@ -524,7 +524,7 @@
     const entering = shownMode !== state.mode;
     if (entering) { switchView(shownMode, state.mode); shownMode = state.mode; }
     // Glass adapts to what is behind it: the 3D scene is always bright.
-    document.body.classList.toggle('light', state.mode !== 'fov');
+    document.documentElement.classList.toggle('light', state.mode !== 'fov');
     updateCards();
     $('#name-display').textContent = DISPLAYS.find((d) => d.id === state.display).name;
     if (state.mode === 'motion') setupMotion(); else stopMotion();
@@ -748,6 +748,8 @@
   syncDistance();
   render();
   document.fonts?.ready.then(() => { moveThumb(); requestAnimationFrame(() => seg.classList.add('ready')); });
+  // Allow transitions only after the first frames are painted in their final state.
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('preload')));
   moveThumb();
   measureHz().then((hz) => { displayHz = hz; if (state.mode === 'motion') setupMotion(); });
 })();

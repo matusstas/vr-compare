@@ -6,6 +6,17 @@
   <meta name="color-scheme" content="light dark">
   <title>VR Compare</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Pick the glass theme before the first paint, and hold all transitions until the app is ready,
+    // so nothing flashes or fades in on reload.
+    (function () {
+      var m = location.hash.slice(1);
+      if (!/^(sharpness|motion|fov)$/.test(m)) {
+        try { m = JSON.parse(localStorage.getItem('vvc.mode')) || 'sharpness'; } catch (e) { m = 'sharpness'; }
+      }
+      document.documentElement.className = (m === 'fov' ? '' : 'light ') + 'preload';
+    })();
+  </script>
 </head>
 <body>
   <main id="stage">
