@@ -15,6 +15,9 @@ const HEADSETS = [
   { id: 'psvr2', name: 'PlayStation VR2', w: 2000, h: 2040, fov: 110, hz: 120 },
   { id: 'quest-3s', name: 'Meta Quest 3S', w: 1832, h: 1920, fov: 96, hz: 120, overlap: 90, center: 20 },
   { id: 'index', name: 'Valve Index', w: 1440, h: 1600, fov: 108, hz: 144, overlap: 86 },
+  // Legacy headsets from 2016, for comparing an old headset with new ones.
+  { id: 'rift-cv1', name: 'Oculus Rift CV1', w: 1080, h: 1200, fov: 90, hz: 90 },
+  { id: 'vive', name: 'HTC Vive', w: 1080, h: 1200, fov: 110, hz: 90 },
 ];
 
 // 20/20 vision resolves 1 arcminute = 60 pixels per degree. Binocular human FOV ≈ 200°.
