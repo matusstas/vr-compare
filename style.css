@@ -151,8 +151,8 @@ canvas {
 #tag-b { left: 30px; }
 
 /* Motion */
-#view-motion, #view-fast { display: flex; flex-direction: column; }
-#view-motion[hidden], #view-fast[hidden] { display: none; }
+#view-motion { display: flex; flex-direction: column; }
+#view-motion[hidden] { display: none; }
 .lane { position: relative; flex: 1; overflow: hidden; }
 .lane + .lane { border-top: 2px solid #fff; }
 .lane .tag { left: 16px; top: 16px; }

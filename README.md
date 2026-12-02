@@ -4,7 +4,7 @@ Want to know how sharp a VR headset really is before you buy it?
 
 [Try it live](https://matusstas.github.io/vr-compare/)
 
-The GIFs below only show how the app works. What you see depends on your screen, so open the live version to see the real difference.
+The pictures below only show how the app works. What you see depends on your screen, so open the live version to see the real difference.
 
 ## Sharpness
 
@@ -14,13 +14,7 @@ Drag the line in the middle to compare two headsets. Every headset pixel is show
 
 ## Motion
 
-![The same panel moving at the refresh rate of each headset](media/motion.gif)
-
-The same panel moves at the refresh rate of each headset. A GIF can't show this, so try it live in Chrome. Safari keeps web animations at 60 Hz.
-
-## Fast Motion
-
-![Something moving fast seen as copies in a headset and as a smooth blur in real life](media/fast-motion.png)
+![Something moving fast seen as copies in a headset and as a smooth blur in real life](media/motion.png)
 
 Something moves past fast while your eyes stay still, like a quick head turn or a hand swiping by. A headset lights each frame only for a moment, so you see a few copies of each edge instead of a smooth blur. The copies are speed ÷ refresh rate apart, so a faster headset puts them closer together. 20/20 Vision shows the smooth blur of real life. This is a still picture of what your eye sees, so it looks the same on any screen.
 
@@ -42,8 +36,7 @@ Click the screen button in the top right corner. Pick your display and set the d
 - The field of view companies quote is for both eyes. One eye sees (field of view + overlap) ÷ 2, where overlap is the part both eyes see
 - Eyesight uses the Snellen scale, where normal 20/20 vision equals 60 PPD
 - The test images are a Snellen eye chart, a Siemens star from the ISO 12233 standard and normal text
-- In Motion each frame stays on screen as long as it would in the headset, up to the refresh rate of your screen. A headset faster than your screen is shown at your screen's rate
-- Fast Motion moves at 150 degrees per second and blends what the eye saw over the last few hundredths of a second, newest strongest. It assumes each frame is lit only briefly, as in current headsets
+- Motion moves at 150 degrees per second and blends what the eye saw over the last few hundredths of a second, newest strongest. It assumes each frame is lit only briefly, as in current headsets
 - Field of view is horizontal and is compared with human vision, which is about 200 degrees, and with your screen
 
 The app does not simulate lens blur, glare, gaps between pixels, colors, or the trails that slow LCD pixels leave behind moving things.
