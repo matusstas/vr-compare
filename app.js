@@ -21,11 +21,12 @@
     const dpr = window.devicePixelRatio || 1;
     const w = Math.round(screen.width * dpr);
     const h = Math.round(screen.height * dpr);
-    const exact = DISPLAYS.find((d) => d.w === w && d.h === h);
+    const guesses = DISPLAYS.filter((d) => d.detect !== false);
+    const exact = guesses.find((d) => d.w === w && d.h === h);
     if (exact) return exact.id;
     const ar = screen.width / screen.height;
     const retina = dpr >= 2;
-    const close = DISPLAYS.find((d) => Math.abs(d.w / d.h - ar) < 0.01 && (d.w / d.diag > 150) === retina);
+    const close = guesses.find((d) => Math.abs(d.w / d.h - ar) < 0.01 && (d.w / d.diag > 150) === retina);
     return close ? close.id : 'mbp16';
   }
 
@@ -621,8 +622,8 @@
       if (swap) animateSwap();
     });
   }
-  const isMonitor = (d) => /Monitor/.test(d.name);
-  createPicker('display', [['Apple', DISPLAYS.filter((d) => !isMonitor(d))], ['Other', DISPLAYS.filter(isMonitor)]], () => state.display, (id) => {
+  const isOther = (d) => /Monitor|Laptop/.test(d.name);
+  createPicker('display', [['Apple', DISPLAYS.filter((d) => !isOther(d))], ['Other', DISPLAYS.filter(isOther)]], () => state.display, (id) => {
     state.display = id;
     store.set('display', id);
     render();

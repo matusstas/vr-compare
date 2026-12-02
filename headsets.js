@@ -16,15 +16,20 @@ const HEADSETS = [
 const REFERENCE = { id: 'eye', name: '20/20 Vision', ppd: 60, fov: 200, hz: 0 };
 
 // Native panel resolution and diagonal (inches), used to work out real pixel size.
+// Ordered smallest to biggest within each picker group; ties go to lower resolution.
+// detect: false means another entry has the same resolution and is the better guess when detecting the screen.
 const DISPLAYS = [
-  { id: 'mbp16', name: 'MacBook Pro 16″', w: 3456, h: 2234, diag: 16.2 },
+  { id: 'mba13', name: 'MacBook Air 13″', w: 2560, h: 1664, diag: 13.6 },
   { id: 'mbp14', name: 'MacBook Pro 14″', w: 3024, h: 1964, diag: 14.2 },
   { id: 'mba15', name: 'MacBook Air 15″', w: 2880, h: 1864, diag: 15.3 },
-  { id: 'mba13', name: 'MacBook Air 13″', w: 2560, h: 1664, diag: 13.6 },
+  { id: 'mbp16', name: 'MacBook Pro 16″', w: 3456, h: 2234, diag: 16.2 },
   { id: 'imac24', name: 'iMac 24″', w: 4480, h: 2520, diag: 23.5 },
   { id: 'studio', name: 'Studio Display 27″', w: 5120, h: 2880, diag: 27 },
   { id: 'xdr', name: 'Pro Display XDR 32″', w: 6016, h: 3384, diag: 32 },
-  { id: '27-4k', name: '27″ 4K Monitor', w: 3840, h: 2160, diag: 27 },
-  { id: '27-qhd', name: '27″ 1440p Monitor', w: 2560, h: 1440, diag: 27 },
+  { id: '15-fhd', name: '15.6″ 1080p Laptop', w: 1920, h: 1080, diag: 15.6, detect: false },
   { id: '24-fhd', name: '24″ 1080p Monitor', w: 1920, h: 1080, diag: 23.8 },
+  { id: '27-qhd', name: '27″ 1440p Monitor', w: 2560, h: 1440, diag: 27 },
+  { id: '27-4k', name: '27″ 4K Monitor', w: 3840, h: 2160, diag: 27 },
+  { id: '32-4k', name: '32″ 4K Monitor', w: 3840, h: 2160, diag: 31.5, detect: false },
+  { id: '34-uw', name: '34″ Ultrawide Monitor', w: 3440, h: 1440, diag: 34 },
 ];
