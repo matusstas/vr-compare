@@ -31,8 +31,8 @@
 
   const saved = (k, ok, fallback) => { const v = store.get(k); return ok(v) ? v : fallback; };
   const state = {
-    a: saved('a', find, 'quest-3'),
-    b: saved('b', find, 'vision-pro'),
+    a: saved('a', find, 'vision-pro'),
+    b: saved('b', find, 'index'),
     mode: saved('mode', (v) => ['sharpness', 'motion', 'fov'].includes(v), 'sharpness'),
     display: saved('display', (v) => DISPLAYS.some((d) => d.id === v), null) || detectDisplay(),
     distance: saved('distance', (v) => v >= 30 && v <= 100, 50),
