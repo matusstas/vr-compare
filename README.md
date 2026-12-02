@@ -62,3 +62,7 @@ The app does not simulate lens blur, glare, gaps between pixels or colors.
 ## Run it locally
 
 Open `index.html` in your browser. You don't need to build or install anything.
+
+## License
+
+MIT
