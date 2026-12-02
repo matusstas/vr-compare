@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>VR Compare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="view-sharpness" class="view" aria-label="Sharpness comparison" hidden>
+      <canvas id="canvas-a"></canvas>
+      <canvas id="canvas-b"></canvas>
+      <div id="divider" role="slider" tabindex="0" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span class="tag tag-a" id="tag-a"></span>
+        <span class="knob glass" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="tag tag-b" id="tag-b"></span>
+      </div>
+    </section>
+
+    <section id="view-motion" class="view" aria-label="Motion comparison" hidden>
+      <div class="lane"><canvas id="lane-a"></canvas><span class="tag tag-a" id="lane-tag-a"></span></div>
+      <div class="lane"><canvas id="lane-b"></canvas><span class="tag tag-b" id="lane-tag-b"></span></div>
+    </section>
+
+    <section id="view-fov" class="view" aria-label="Field of view comparison" hidden>
+      <svg id="fov" viewBox="-125 -114 250 148" preserveAspectRatio="xMidYMid meet" role="img"></svg>
+    </section>
+  </main>
+
+  <header class="toolbar">
+    <div class="segmented glass" role="radiogroup" aria-label="View">
+      <span class="thumb" aria-hidden="true"></span>
+      <label><input type="radio" name="mode" value="sharpness"><span>Sharpness</span></label>
+      <label><input type="radio" name="mode" value="motion"><span>Motion</span></label>
+      <label><input type="radio" name="mode" value="fov"><span>Field of View</span></label>
+    </div>
+
+    <button id="settings-btn" class="icon-btn glass" aria-label="Your screen" aria-expanded="false" aria-controls="settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+
+    <div id="settings" class="popover glass" hidden>
+      <div class="field">
+        <span id="display-label">Display</span>
+        <div class="picker">
+          <button class="popup" id="pick-display" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu-display" aria-labelledby="display-label pick-display"><span id="name-display"></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 6l3-3 3 3M2 10l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="menu menu-down glass" id="menu-display" role="listbox" aria-labelledby="display-label" hidden></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="distance">Viewing Distance</label>
+        <output id="distance-out" for="distance"></output>
+      </div>
+      <input type="range" id="distance" min="30" max="100" step="5">
+    </div>
+  </header>
+
+  <footer class="cards">
+    <article class="card glass" data-side="a">
+      <div class="picker">
+        <button class="popup title" id="pick-a" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu-a" aria-label="Left headset"><span id="name-a"></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 6l3-3 3 3M2 10l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="menu glass" id="menu-a" role="listbox" aria-label="Left headset" hidden></div>
+      </div>
+      <p class="sub" id="sub-a"></p>
+      <dl class="stats" id="stats-a"></dl>
+      <p class="warn" id="warn-a" hidden>Sit closer to see full detail.</p>
+    </article>
+    <article class="card glass" data-side="b">
+      <div class="picker">
+        <button class="popup title" id="pick-b" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu-b" aria-label="Right headset"><span id="name-b"></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 6l3-3 3 3M2 10l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="menu glass" id="menu-b" role="listbox" aria-label="Right headset" hidden></div>
+      </div>
+      <p class="sub" id="sub-b"></p>
+      <dl class="stats" id="stats-b"></dl>
+      <p class="warn" id="warn-b" hidden>Sit closer to see full detail.</p>
+    </article>
+  </footer>
+
+  <script src="headsets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

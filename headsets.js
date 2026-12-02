@@ -1,0 +1,30 @@
+// Specs from comparison.md. Resolution is per eye; FOV is horizontal.
+// Ordered best to worst by sharpness (pixels per degree, rounded); ties go to higher resolution.
+const HEADSETS = [
+  { id: 'vision-pro', name: 'Apple Vision Pro', w: 3660, h: 3200, fov: 100, hz: 120 },
+  { id: 'meta-vr-glasses', name: 'Meta VR Glasses', w: 2412, h: 2288, fov: 70, hz: 120 },
+  { id: 'galaxy-xr', name: 'Samsung Galaxy XR', w: 3552, h: 3840, fov: 109, hz: 90 },
+  { id: 'pico-4-ultra', name: 'PICO 4 Ultra', w: 2160, h: 2160, fov: 104, hz: 90 },
+  { id: 'steam-frame', name: 'Valve Steam Frame', w: 2160, h: 2160, fov: 110, hz: 120 },
+  { id: 'quest-3', name: 'Meta Quest 3', w: 2064, h: 2208, fov: 110, hz: 120 },
+  { id: 'quest-3s', name: 'Meta Quest 3S', w: 1832, h: 1920, fov: 96, hz: 120 },
+  { id: 'psvr2', name: 'PlayStation VR2', w: 2000, h: 2040, fov: 110, hz: 120 },
+  { id: 'index', name: 'Valve Index', w: 1440, h: 1600, fov: 108, hz: 120 },
+];
+
+// 20/20 vision resolves 1 arcminute = 60 pixels per degree. Binocular human FOV ≈ 200°.
+const REFERENCE = { id: 'eye', name: '20/20 Vision', ppd: 60, fov: 200, hz: 0 };
+
+// Native panel resolution and diagonal (inches), used to work out real pixel size.
+const DISPLAYS = [
+  { id: 'mbp16', name: 'MacBook Pro 16″', w: 3456, h: 2234, diag: 16.2 },
+  { id: 'mbp14', name: 'MacBook Pro 14″', w: 3024, h: 1964, diag: 14.2 },
+  { id: 'mba15', name: 'MacBook Air 15″', w: 2880, h: 1864, diag: 15.3 },
+  { id: 'mba13', name: 'MacBook Air 13″', w: 2560, h: 1664, diag: 13.6 },
+  { id: 'imac24', name: 'iMac 24″', w: 4480, h: 2520, diag: 23.5 },
+  { id: 'studio', name: 'Studio Display 27″', w: 5120, h: 2880, diag: 27 },
+  { id: 'xdr', name: 'Pro Display XDR 32″', w: 6016, h: 3384, diag: 32 },
+  { id: '27-4k', name: '27″ 4K Monitor', w: 3840, h: 2160, diag: 27 },
+  { id: '27-qhd', name: '27″ 1440p Monitor', w: 2560, h: 1440, diag: 27 },
+  { id: '24-fhd', name: '24″ 1080p Monitor', w: 1920, h: 1080, diag: 23.8 },
+];
